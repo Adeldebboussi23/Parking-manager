@@ -1,0 +1,5 @@
+{
+  "name": "Remix: Parking Manager",
+  "description": "A parking lot management application to track monthly payments from customers.",
+  "requestFramePermissions": []
+}

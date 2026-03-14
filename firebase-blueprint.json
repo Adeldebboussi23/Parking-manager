@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "A parking lot customer",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the customer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the customer was created"
+        }
+      },
+      "required": ["name", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "A payment record for a customer",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "description": "The ID of the customer who paid"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The name of the customer who paid"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount paid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date of the payment"
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "The ID of the user who received the payment"
+        },
+        "receiverName": {
+          "type": "string",
+          "description": "The name of the user who received the payment"
+        }
+      },
+      "required": ["customerId", "customerName", "amount", "date", "receiverId", "receiverName"]
+    }
+  },
+  "firestore": {
+    "/customers/{customerId}": {
+      "schema": {
+        "$ref": "#/entities/Customer"
+      },
+      "description": "Collection of all registered customers"
+    },
+    "/payments/{paymentId}": {
+      "schema": {
+        "$ref": "#/entities/Payment"
+      },
+      "description": "Collection of all payments made by customers"
+    }
+  }
+}

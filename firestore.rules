@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    function isValidCustomer(data) {
+      return data.keys().hasOnly(['id', 'name', 'createdAt']) &&
+             (!('id' in data) || data.id is string) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.createdAt is string;
+    }
+    
+    function isValidPayment(data) {
+      return data.keys().hasOnly(['id', 'customerId', 'customerName', 'amount', 'date', 'receiverId', 'receiverName']) &&
+             (!('id' in data) || data.id is string) &&
+             data.customerId is string && data.customerId.size() > 0 &&
+             data.customerName is string && data.customerName.size() > 0 && data.customerName.size() < 100 &&
+             data.amount is number && data.amount > 0 &&
+             data.date is string &&
+             data.receiverId is string &&
+             data.receiverName is string && data.receiverName.size() > 0 && data.receiverName.size() < 100;
+    }
+
+    match /customers/{customerId} {
+      // Allow public access for ease of use as requested
+      allow read: if true;
+      allow create: if isValidCustomer(request.resource.data);
+      allow update: if isValidCustomer(request.resource.data);
+      allow delete: if true;
+    }
+    
+    match /payments/{paymentId} {
+      // Allow public access for ease of use as requested
+      allow read: if true;
+      allow create: if isValidPayment(request.resource.data);
+      allow update: if isValidPayment(request.resource.data);
+      allow delete: if true;
+    }
+  }
+}
